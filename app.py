@@ -17,7 +17,7 @@ async def predict(file: UploadFile):
     output_dict = model(img_array, training=False)
     prediction = list(output_dict.values())[0].numpy()[0]
 
-    class_names = ["Organik", "Anorganik"]  # Ganti sesuai urutan label model kamu
+    class_names = ["Anorganik", "Organik"]  # Ganti sesuai urutan label model kamu
     label_index = int(np.argmax(prediction))
     confidence = float(np.max(prediction))
 
